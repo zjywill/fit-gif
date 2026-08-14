@@ -122,6 +122,7 @@ magick clean.gif -coalesce \
 ```
 
 - 中文字体候选：`/System/Library/Fonts/Hiragino Sans GB.ttc`、`/System/Library/Fonts/PingFang.ttc`、`/System/Library/Fonts/STHeiti Medium.ttc`。用 `magick -list font | head -30` 看可用项。
+- **不要在文案里放 emoji。** 中文字体没有 emoji 字形，`⚠` 这类字符会被静默丢掉，只留下后面的文字，排版看着正常但警示符号没了。用「注意：」这样的文字标记代替。带圈数字 `① ② ③` 和箭头 `↑ ↓` 是有字形的，可以放心用。
 - `-coalesce` 必须放在最前面，否则只有第一帧被排版。
 - 留白高度按要点行数调整：每多一行要点，下留白加 42px。
 - 排完 `magick identify annotated.gif | head -3` 确认尺寸，再自己看一眼有没有文字溢出或压到画面。
