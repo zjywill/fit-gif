@@ -187,7 +187,7 @@ dim image read /abs/path/run/grid.png --prompt "$(cat run/prompts/qa.md)" --json
 
 ## Step 5 — 合成 GIF
 
-命令与排版细节见 `references/assembly.md`。切帧后**必须核对六帧的地面线等高**，模型的行间距经常不均匀，均分裁切会让角色在画面里上下弹；不齐就按量到的地面线逐格显式裁。
+命令与排版细节见 `references/assembly.md`。合成前，Step 4 的对齐修复和确定性闸门必须已经跑过——拿没对齐的帧拼 GIF，角色会在画面里上下左右弹。
 
 产出两个文件：
 
