@@ -1,0 +1,16 @@
+{
+  "name": "fit-gif",
+  "interface": {
+    "displayName": "Fit GIF"
+  },
+  "plugins": [
+    {
+      "name": "fit-gif",
+      "displayName": "Fit GIF",
+      "description": "用指定角色形象生成动作正确的健身指导 GIF（干净版 + 教学版）",
+      "version": "0.1.0",
+      "category": "creative",
+      "source": "./plugins/fit-gif"
+    }
+  ]
+}

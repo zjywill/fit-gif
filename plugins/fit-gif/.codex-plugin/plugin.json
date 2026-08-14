@@ -1,0 +1,10 @@
+{
+  "name": "fit-gif",
+  "version": "0.1.0",
+  "description": "用指定角色形象生成动作正确的健身指导 GIF",
+  "interface": {
+    "displayName": "Fit GIF",
+    "shortDescription": "把任意角色形象变成动作标准的健身指导动图。"
+  },
+  "skills": "./skills/"
+}
