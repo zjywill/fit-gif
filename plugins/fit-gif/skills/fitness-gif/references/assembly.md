@@ -4,12 +4,7 @@
 
 ## 0. 依赖
 
-```bash
-magick -version | grep -q freetype && echo "text-ok" || echo "text-missing"
-```
-
-- 没装 ImageMagick：`brew install imagemagick`。
-- 装了但 `text-missing`：这个 build 没编 freetype，排不了中文。`brew upgrade imagemagick` 后重新检查。修好之前只交付 `clean.gif`，教学文案以文字形式给用户，**不要让图像模型去画中文**。
+没装 ImageMagick：`brew install imagemagick`。成品不带文字，所以不需要 freetype。
 
 ## 1. 切帧
 
@@ -82,52 +77,7 @@ magick -loop 0 \
 - `-colors 200` 统一调色板，顺带吃掉各帧之间的轻微色差；仍然抖动说明生成图本身背景不稳，回去重生成。
 - `-layers Optimize` 做帧间差分压缩。
 
-## 4. annotated.gif（教学版）
-
-在 clean.gif 上下留白，把文字排上去。一条命令处理所有帧。
-
-```
-┌─────────────────────────────┐
-│ 臀桥  Glute Bridge          │  上留白 116px
-│ 臀大肌 · 腘绳肌 · 核心      │
-├─────────────────────────────┤
-│                             │
-│      [ clean.gif 画面 ]      │
-│                             │
-├─────────────────────────────┤
-│ ① 脚跟距臀约一掌…            │
-│ ② 顶点夹臀顶髋…              │  下留白 206px
-│ ③ 下落时腰椎逐节贴地…        │
-│ ↑ 呼气推髋   ↓ 吸气下落      │
-└─────────────────────────────┘
-```
-
-```bash
-FONT="/System/Library/Fonts/Hiragino Sans GB.ttc"
-
-magick clean.gif -coalesce \
-  -background white -gravity north -splice 0x116 -gravity south -splice 0x206 \
-  -font "$FONT" \
-  -gravity northwest \
-    -fill '#14161A' -pointsize 44 -annotate +28+28 '臀桥' \
-    -fill '#6B7280' -pointsize 24 -annotate +140+48 'Glute Bridge' \
-    -fill '#45505F' -pointsize 22 -annotate +28+82 '臀大肌 · 腘绳肌 · 核心' \
-  -gravity southwest \
-    -fill '#22262E' -pointsize 26 \
-    -annotate +28+150 '① 脚跟距臀约一掌，顶点时胫骨垂直' \
-    -annotate +28+108 '② 顶点夹臀顶髋，肋骨下沉不靠塌腰' \
-    -annotate +28+66  '③ 下落时腰椎逐节贴地，不要砸下去' \
-    -fill '#6B7280' -pointsize 22 -annotate +28+24 '↑ 呼气推髋    ↓ 吸气下落' \
-  -layers Optimize annotated.gif
-```
-
-- 中文字体候选：`/System/Library/Fonts/Hiragino Sans GB.ttc`、`/System/Library/Fonts/PingFang.ttc`、`/System/Library/Fonts/STHeiti Medium.ttc`。用 `magick -list font | head -30` 看可用项。
-- **不要在文案里放 emoji。** 中文字体没有 emoji 字形，`⚠` 这类字符会被静默丢掉，只留下后面的文字，排版看着正常但警示符号没了。用「注意：」这样的文字标记代替。带圈数字 `① ② ③` 和箭头 `↑ ↓` 是有字形的，可以放心用。
-- `-coalesce` 必须放在最前面，否则只有第一帧被排版。
-- 留白高度按要点行数调整：每多一行要点，下留白加 42px。
-- 排完 `magick identify annotated.gif | head -3` 确认尺寸，再自己看一眼有没有文字溢出或压到画面。
-
-## 5. 体积
+## 4. 体积
 
 目标 2MB 以内。超了按这个顺序砍：
 
@@ -137,11 +87,11 @@ magick clean.gif -coalesce \
 
 不要靠删关键帧来压体积——关键帧少了动作就讲不清楚。
 
-## 6. 自检
+## 5. 自检
 
 ```bash
 magick identify clean.gif | awk '{print $1,$2,$3}'
-ls -la clean.gif annotated.gif
+ls -la clean.gif
 ```
 
 - 帧数与排好的序列一致。

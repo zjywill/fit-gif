@@ -152,8 +152,8 @@ dim image read grid.png --prompt "$(cat prompts/qa.md)" --json
   "attempt": 2,
   "gates": {"G1":"pass","G3":"pass 0.0%","G4":"pass 1px","G6":"pass 0.154-0.181","G7":"pass 11/255"},
   "verdict": "pass",
-  "outputs": {"clean": "out/clean.gif", "annotated": null},
-  "notes": ["annotated 未生成：ImageMagick 缺 freetype"]
+  "outputs": {"gif": "out/glute-bridge.gif"},
+  "notes": []
 }
 ```
 
@@ -164,7 +164,7 @@ magick $(for d in runs/*/; do echo "$d/frames/f00.png" "$d/frames/f05.png"; done
   -resize 240x -tile 4x -geometry +6+6 -background '#DDD' montage:contact-sheet.png
 ```
 
-`montage` 的 `-label` 需要 freetype，缺了就别加标签，靠顺序对应报告里的动作名。
+不加 `-label`，靠顺序对应报告里的动作名。
 
 ## 4. 重试策略
 

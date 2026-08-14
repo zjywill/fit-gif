@@ -6,7 +6,7 @@
 
 | 技能 | 用途 |
 |---|---|
-| `fitness-gif` | 主流程：形象定版 → 取动作规范 → 一次生成关键帧网格 → 逐帧校验 → 合成 `clean.gif` + `annotated.gif` |
+| `fitness-gif` | 主流程：形象定版 → 取动作规范 → 一次生成关键帧网格 → 逐帧校验 → 合成动作循环 GIF |
 | `fitness-move-spec` | 动作库里没有的动作，现场撰写并自检动作规范 |
 
 ## 两个关键设计
@@ -18,7 +18,7 @@
 ## 依赖
 
 - `dim image`（生成与视觉校验）——用 `dim modality list --json` 确认已配置。
-- ImageMagick（切帧与合成）——`brew install imagemagick`。教学版要排中文，需要带 freetype 的 build，用 `magick -version | grep freetype` 确认，缺了就 `brew upgrade imagemagick`。
+- ImageMagick（切帧与合成）——`brew install imagemagick`。
 
 ## 已收录动作
 

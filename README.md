@@ -36,7 +36,7 @@
 
 | 技能 | 用途 |
 |---|---|
-| `fitness-gif` | 主流程：形象定版 → 取动作规范 → 生成关键帧网格 → 逐帧校验 → 合成 `clean.gif` + `annotated.gif` |
+| `fitness-gif` | 主流程：形象定版 → 取动作规范 → 生成关键帧网格 → 逐帧校验 → 合成动作循环 GIF |
 | `fitness-move-spec` | 动作库里没有的动作，现场撰写并自检动作规范 |
 
 已收录动作：臀桥、徒手深蹲、平板支撑、俯卧撑。
@@ -66,13 +66,7 @@ cp -R fit-gif/plugins/fit-gif ~/.agents/plugins/
 - `dim image`（生成与视觉校验）——`dim modality list --json` 确认已配置。
 - ImageMagick（切帧与合成 GIF）——`brew install imagemagick`。
 
-教学版要在画面上排中文，需要带 freetype 的 ImageMagick build：
-
-```bash
-magick -version | grep -q freetype && echo text-ok || brew upgrade imagemagick
-```
-
-缺 freetype 时插件只交付干净版，并把教学文案以文字给出——不会让图像模型去画中文，模型写的中文必然是乱码。
+成品是纯角色动作循环，画面上不放任何文字，文案排版交给下游。
 
 ## 用法
 

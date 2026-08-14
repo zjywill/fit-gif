@@ -1,6 +1,6 @@
 ---
 name: fitness-gif
-description: 用用户提供的角色形象生成健身动作指导 GIF（干净版 + 教学版）。当用户要求做健身动作动图、动作示范 GIF、训练指导动画、把某个角色/吉祥物/头像变成健身教练，或点名某个动作（臀桥、深蹲、平板支撑、俯卧撑、死虫、鸟狗等）要动图时使用。Use for fitness exercise instruction GIFs rendered with a specific character.
+description: 用用户提供的角色形象生成健身动作指导 GIF。当用户要求做健身动作动图、动作示范 GIF、训练指导动画、把某个角色/吉祥物/头像变成健身教练，或点名某个动作（臀桥、深蹲、平板支撑、俯卧撑、死虫、鸟狗等）要动图时使用。Use for fitness exercise instruction GIFs rendered with a specific character.
 metadata:
   short-description: 生成动作正确、形象一致的健身指导 GIF
 ---
@@ -57,12 +57,11 @@ metadata:
 
 ```bash
 dim modality list --json
-magick -version | grep -q freetype && echo "text-ok" || echo "text-missing"
+magick -version >/dev/null || echo "需要 ImageMagick"
 ```
 
 - `dim modality list` 必须有可用的 image 能力。图像生成一律走 `dim image`，不要直接调任何 provider。
 - `magick` 来自 ImageMagick，用于切帧与合成 GIF。缺失时让用户 `brew install imagemagick`。
-- 教学版要在画面上排中文，需要 ImageMagick 带 freetype。如果上面输出 `text-missing`，告诉用户执行 `brew upgrade imagemagick`；在修好之前只交付干净版，并把教学文案作为文字一并给出——不要让图像模型去画中文，模型写的中文必然是乱码。
 
 ## 可见进度清单
 
@@ -189,16 +188,13 @@ dim image read /abs/path/run/grid.png --prompt "$(cat run/prompts/qa.md)" --json
 
 命令与排版细节见 `references/assembly.md`。合成前，Step 4 的对齐修复和确定性闸门必须已经跑过——拿没对齐的帧拼 GIF，角色会在画面里上下左右弹。
 
-产出两个文件：
-
-- `clean.gif`——纯角色循环，无文字，可直接嵌进 App 自己排版。
-- `annotated.gif`——教学版，画面上带动作名、要点、呼吸提示。
+产出一个文件：`<动作>.gif`——纯角色动作循环，画面上不放任何文字。文案排版由下游自己做。
 
 循环方式按规范：向心/离心对称的动作用 ping-pong（正放到顶点再倒放回起始），单向循环的动作用 cycle，等长动作用 hold。
 
 ## 交付
 
-给用户：两个 GIF 的路径、动作名、要点文案、常见错误提醒，以及校验结论（哪些检查点过了）。如果有任何一项没做到——比如教学版因为缺 freetype 没出、某个检查点是勉强通过——直接说明，不要含糊过去。
+给用户：GIF 路径、动作名、以及校验结论（哪些闸门过了、数值是多少）。如果有任何一项没做到——某个闸门是勉强通过、某帧是重试后才合格——直接说明，不要含糊过去。
 
 ## 批量与定时任务
 
@@ -216,6 +212,5 @@ dim image read /abs/path/run/grid.png --prompt "$(cat run/prompts/qa.md)" --json
 - 图像生成只走 `dim image`，`dim image edit` 用于带参考图生成，`dim image generate` 只在完全没有形象来源时用一次。
 - 每次生成关键帧都必须带上 card.png，没有参考图的生成一律作废。
 - 一个动作 = 一次网格生成。不逐帧生成，不单格补丁。
-- 中文文字一律用 ImageMagick 排上去，绝不交给图像模型画。
 - 动作规范来自动作库或 `fitness-move-spec`，不即兴发挥。
-- 成品里不得出现文字以外的辅助元素（网格线、编号、骨架线、轨迹线）。
+- 成品画面里不得出现任何文字或辅助元素（网格线、编号、骨架线、轨迹线）。
